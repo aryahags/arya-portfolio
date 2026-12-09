@@ -392,7 +392,7 @@ export function ProjectCaseStudyModal({ project, onClose, onSelectProject }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-2 sm:p-5"
+          className="fixed inset-0 z-[80] bg-black/75 backdrop-blur-md flex items-center justify-center p-2 sm:p-5"
         >
           <CaseStudyDialog
             key={project.id}

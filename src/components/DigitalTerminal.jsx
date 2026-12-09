@@ -7,6 +7,8 @@ import { soundEngine } from '../utils/soundEngine'
 
 const AVAILABLE_COMMANDS = [
   'help',
+  'multiverse',
+  'arcade',
   'about',
   'projects',
   'skills',
@@ -43,7 +45,7 @@ function TypewriterText({ text, speed = 8 }) {
   )
 }
 
-export function DigitalTerminal() {
+export function DigitalTerminal({ onEnterMultiverse }) {
   const {
     terminalOpen,
     setTerminalOpen,
@@ -116,6 +118,8 @@ export function DigitalTerminal() {
           'output',
           [
             'AVAILABLE COMMANDS:',
+            '  multiverse  — Enter ARYA® Multiverse (5 interactive worlds)',
+            '  arcade      — Enter ARYA® Arcade (interactive gaming dimension)',
             '  about       — Developer summary, school & focus areas',
             '  projects    — List portfolio builds (or "projects mokascore")',
             '  skills      — Inspect technical categories & tools',
@@ -129,6 +133,24 @@ export function DigitalTerminal() {
             '  clear       — Clear terminal output',
           ].join('\n'),
         )
+        break
+
+      case 'multiverse':
+        appendEntry('output', '>> Opening ARYA® MULTIVERSE portal...')
+        setTerminalOpen(false)
+        onEnterMultiverse?.()
+        break
+
+      case 'arcade':
+        appendEntry('output', '>> Launching ARYA® ARCADE gaming dimension...')
+        setTerminalOpen(false)
+        onEnterMultiverse?.({ arcade: true })
+        break
+
+      case 'echo':
+        appendEntry('easter', '>> SIGNAL ANOMALY: Opening hidden Game 08 (ECHO // NULL)...')
+        setTerminalOpen(false)
+        onEnterMultiverse?.({ arcade: true, gameId: 'unknown-game' })
         break
 
       case 'whoami':

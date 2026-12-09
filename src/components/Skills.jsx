@@ -11,6 +11,7 @@ import {
   SKILL_GROUPS,
 } from '../data/portfolioData'
 import { soundEngine } from '../utils/soundEngine'
+import { SplitText } from './SplitText'
 import { TechIcon } from './TechIcons'
 
 function Skills3DBackdrop() {
@@ -169,10 +170,15 @@ export function Skills({ onOpenProject }) {
             <div className="text-xs font-mono-tech uppercase tracking-[0.22em] text-[#FF5733]">
               CHAPTER 05 — TECHNOLOGY
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.04em] leading-[0.95] text-[#F3F1EC] uppercase">
-              MY TOOLS<span className="text-[#FF5733]">.</span> MY LANGUAGE
-              <span className="text-[#FF5733]">.</span>
-            </h2>
+            <SplitText
+              as="h2"
+              segments={[
+                { text: 'MY TOOLS', suffix: '.', suffixClassName: 'text-[#FF5733]' },
+                { text: 'MY LANGUAGE', suffix: '.', suffixClassName: 'text-[#FF5733]' },
+              ]}
+              className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.04em] leading-[0.95] text-[#F3F1EC] uppercase"
+              stagger={0.055}
+            />
             <p className="text-sm sm:text-base text-white/60 max-w-xl">
               Hover or select any technology node to trace how languages, frameworks, databases, and design tools connect across real projects.
             </p>

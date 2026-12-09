@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from
 import { useExperience } from '../context/experienceContextDef'
 import { PROFILE } from '../data/portfolioData'
 import { soundEngine } from '../utils/soundEngine'
+import { SplitText } from './SplitText'
 
 export function About() {
   const [activePrinciple, setActivePrinciple] = useState(PROFILE.principles[0])
@@ -52,17 +53,21 @@ export function About() {
             <span className="text-white/55">PERSONAL MANIFESTO</span>
           </div>
 
-          <motion.h2
-            initial={reduced ? false : { opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55 }}
-            className="font-display font-extrabold text-[clamp(2.4rem,7.2vw,5.75rem)] tracking-[-0.045em] leading-[0.88] uppercase max-w-5xl"
-          >
-            I&apos;M NOT HERE TO
-            <br />
-            FOLLOW THE <span className="text-[#FF5733]">PATTERN.</span>
-          </motion.h2>
+          <h2 className="font-display font-extrabold text-[clamp(2.4rem,7.2vw,5.75rem)] tracking-[-0.045em] leading-[0.88] uppercase max-w-5xl">
+            <SplitText
+              as="span"
+              segments={[{ text: "I'M NOT HERE TO" }]}
+              className="block"
+              stagger={0.06}
+            />
+            <SplitText
+              as="span"
+              segments={[{ text: 'FOLLOW THE' }, { text: 'PATTERN.', className: 'text-[#FF5733]' }]}
+              className="block"
+              delay={0.1}
+              stagger={0.06}
+            />
+          </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4 border-t border-white/15">
             <p className="lg:col-span-8 font-display text-xl sm:text-2xl lg:text-[1.75rem] leading-[1.3] font-semibold text-white/90">

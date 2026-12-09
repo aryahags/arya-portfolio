@@ -11,6 +11,7 @@ import {
   Radio,
   Search,
   SlidersHorizontal,
+  Sparkles,
   Sun,
   Terminal,
   X,
@@ -19,7 +20,7 @@ import { useExperience } from '../context/experienceContextDef'
 import { PROFILE, PROJECTS } from '../data/portfolioData'
 import { soundEngine } from '../utils/soundEngine'
 
-export function CommandPalette({ open, onClose, onOpenCV, onOpenPreview, onOpenMessage }) {
+export function CommandPalette({ open, onClose, onOpenCV, onOpenPreview, onOpenMessage, onEnterMultiverse }) {
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [copiedNotice, setCopiedNotice] = useState(false)
@@ -142,6 +143,28 @@ export function CommandPalette({ open, onClose, onOpenCV, onOpenPreview, onOpenM
         },
       })),
       {
+        id: 'system-multiverse',
+        group: 'Multiverse',
+        label: 'Enter ARYA® Multiverse (5 Interactive Worlds)',
+        shortcut: '3D',
+        icon: Sparkles,
+        run: () => {
+          handleClose()
+          onEnterMultiverse?.()
+        },
+      },
+      {
+        id: 'system-arcade',
+        group: 'Multiverse',
+        label: 'Launch ARYA® Arcade (Interactive Mini-Games)',
+        shortcut: 'GAME',
+        icon: Sparkles,
+        run: () => {
+          handleClose()
+          onEnterMultiverse?.({ arcade: true })
+        },
+      },
+      {
         id: 'system-theme',
         group: 'System',
         label: `Change Theme (Switch to ${isDark ? 'Light' : 'Dark'} Mode)`,
@@ -240,6 +263,7 @@ export function CommandPalette({ open, onClose, onOpenCV, onOpenPreview, onOpenM
     [
       handleClose,
       isDark,
+      onEnterMultiverse,
       onOpenCV,
       onOpenMessage,
       onOpenPreview,

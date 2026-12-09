@@ -6,6 +6,7 @@ import {
   Menu,
   Moon,
   SlidersHorizontal,
+  Sparkles,
   Sun,
   Terminal,
   X,
@@ -14,7 +15,7 @@ import { useExperience } from '../context/experienceContextDef'
 import { CHAPTERS } from '../data/portfolioData'
 import { soundEngine } from '../utils/soundEngine'
 
-export function Navbar({ onOpenCV, onOpenCommand }) {
+export function Navbar({ onOpenCV, onOpenCommand, onEnterMultiverse }) {
   const [scrolled, setScrolled] = useState(false)
   const [scrollPct, setScrollPct] = useState(0)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -231,6 +232,21 @@ export function Navbar({ onOpenCV, onOpenCommand }) {
             <span>K</span>
           </button>
 
+          {onEnterMultiverse && (
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.open()
+                onEnterMultiverse()
+              }}
+              title="Enter ARYA® Multiverse"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#FF5733]/45 bg-[#FF5733]/10 text-[11px] font-mono-tech uppercase tracking-wider text-[#FF5733] hover:bg-[#FF5733] hover:text-white transition-colors cursor-pointer"
+            >
+              <Sparkles className="w-3 h-3" />
+              <span className="hidden md:inline">Multiverse</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => {
@@ -297,6 +313,19 @@ export function Navbar({ onOpenCV, onOpenCommand }) {
               ))}
 
               <div className="pt-4 flex flex-wrap gap-2">
+                {onEnterMultiverse && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false)
+                      onEnterMultiverse()
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#FF5733]/50 bg-[#FF5733]/15 text-[#FF5733] text-sm font-mono-tech uppercase tracking-wider cursor-pointer"
+                  >
+                    <Sparkles className="w-4 h-4" />
+                    <span>Enter Multiverse</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {

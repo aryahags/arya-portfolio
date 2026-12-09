@@ -7,6 +7,27 @@ import { soundEngine } from '../utils/soundEngine'
 import { Card3D } from './Card3D'
 import { MagneticButton } from './MagneticButton'
 import { ProjectMockup } from './ProjectMockups'
+import { SplitText } from './SplitText'
+
+/** Scroll-triggered cinematic mask reveal for project visual stages. */
+function RevealMask({ children, delay = 0 }) {
+  const { effectiveMotion } = useExperience()
+  const reduced = effectiveMotion === 'off'
+
+  if (reduced) return <div className="w-full h-full">{children}</div>
+
+  return (
+    <motion.div
+      initial={{ clipPath: 'inset(0 0 102% 0)', opacity: 0.4 }}
+      whileInView={{ clipPath: 'inset(0 0 0% 0)', opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.95, delay, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full h-full"
+    >
+      {children}
+    </motion.div>
+  )
+}
 
 const CATEGORIES = [
   'All',
@@ -46,10 +67,14 @@ export function Projects({ onOpenPreview }) {
               <Layers className="w-3.5 h-3.5" />
               <span>CHAPTER 03 — SELECTED WORKS</span>
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.04em] leading-[0.95] uppercase">
-              SELECTED EXPERIMENTS
-              <span className="text-[#FF5733]"> / 001—003</span>
-            </h2>
+            <SplitText
+              as="h2"
+              segments={[
+                { text: 'SELECTED EXPERIMENTS' },
+                { text: '/ 001—003', className: 'text-[#FF5733]' },
+              ]}
+              className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.04em] leading-[0.95] uppercase"
+            />
             <p className="text-sm sm:text-base theme-muted max-w-2xl">
               Three major digital exhibitions — presented with interactive product stages, architectural breakdowns, and full engineering case studies.
             </p>
@@ -196,9 +221,11 @@ export function Projects({ onOpenPreview }) {
                               : 'bg-black/[0.04] theme-border'
                           }`}
                         >
-                          <div className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.015]">
-                            <ProjectMockup projectId={project.id} interactive />
-                          </div>
+                          <RevealMask delay={idx * 0.05}>
+                            <div className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.015]">
+                              <ProjectMockup projectId={project.id} interactive />
+                            </div>
+                          </RevealMask>
 
                           <button
                             type="button"

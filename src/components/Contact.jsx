@@ -5,6 +5,7 @@ import { useExperience } from '../context/experienceContextDef'
 import { PROFILE } from '../data/portfolioData'
 import { soundEngine } from '../utils/soundEngine'
 import { MagneticButton } from './MagneticButton'
+import { SplitText } from './SplitText'
 
 const Contact3DScene = lazy(() =>
   import('./Contact3DScene').then((m) => ({ default: m.Contact3DScene })),
@@ -67,16 +68,57 @@ export function Contact({ onOpenMessageModal }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-8 space-y-8">
-              <div className="space-y-4">
+              <div className="space-y-5">
+                <div className="space-y-2.5">
+                  <div className="inline-flex items-center gap-2.5 text-[11px] font-mono-tech uppercase tracking-[0.24em] text-[#FF5733]">
+                    <span className="w-1.5 h-1.5 bg-[#FF5733] inline-block" />
+                    <span>End of Exhibition — Signal Open</span>
+                  </div>
+                  <SplitText
+                    as="p"
+                    segments={[
+                      { text: 'THE NEXT IDEA' },
+                      { text: 'STARTS HERE.', className: 'text-[#FF5733]' },
+                    ]}
+                    className="font-display font-extrabold text-[clamp(1.65rem,4.4vw,2.9rem)] tracking-[-0.035em] leading-[1.04] uppercase"
+                    stagger={0.06}
+                  />
+                </div>
+
                 <h2 className="font-display font-extrabold text-[clamp(2.8rem,8vw,5.75rem)] tracking-[-0.048em] leading-[0.86] uppercase">
-                  <span className="block">LET&apos;S MAKE</span>
-                  <span className="block text-stroke-light hover:text-[#F3F1EC] transition-colors duration-300">
-                    SOMETHING
-                  </span>
-                  <span className="block">
-                    MATTER
-                    <span className={unknownMode ? 'text-[#38BDF8]' : 'text-[#FF5733]'}>.</span>
-                  </span>
+                  <SplitText
+                    as="span"
+                    segments={[{ text: "LET'S MAKE" }]}
+                    className="block"
+                    stagger={0.07}
+                    delay={0.05}
+                  />
+                  <SplitText
+                    as="span"
+                    segments={[
+                      {
+                        text: 'SOMETHING',
+                        className:
+                          'text-stroke-light hover:text-[#F3F1EC] transition-colors duration-300',
+                      },
+                    ]}
+                    className="block"
+                    stagger={0.07}
+                    delay={0.12}
+                  />
+                  <SplitText
+                    as="span"
+                    segments={[
+                      {
+                        text: 'MATTER',
+                        suffix: '.',
+                        suffixClassName: unknownMode ? 'text-[#38BDF8]' : 'text-[#FF5733]',
+                      },
+                    ]}
+                    className="block"
+                    stagger={0.07}
+                    delay={0.19}
+                  />
                 </h2>
                 <p className="text-base sm:text-lg text-white/65 max-w-xl leading-relaxed">
                   {PROFILE.contact.subheadline}

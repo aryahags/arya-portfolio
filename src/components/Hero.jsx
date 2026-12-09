@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Compass, Radio, Terminal } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Compass, Radio, Sparkles, Terminal } from 'lucide-react'
 import { useExperience } from '../context/experienceContextDef'
 import { PROFILE, SYSTEM_MESSAGES } from '../data/portfolioData'
 import { Hero3DControls } from './Hero3DControls'
@@ -10,7 +10,7 @@ const Hero3DScene = lazy(() =>
   import('./Hero3DScene').then((m) => ({ default: m.Hero3DScene })),
 )
 
-export function Hero() {
+export function Hero({ onEnterMultiverse }) {
   const heroRef = useRef(null)
   const [localTime, setLocalTime] = useState('')
   const [sceneMode, setSceneMode] = useState('studio')
@@ -309,6 +309,18 @@ export function Hero() {
                 <Terminal className="w-3.5 h-3.5 text-[#FF5733]" />
                 <span>ARYA® CLI</span>
               </MagneticButton>
+
+              {onEnterMultiverse && (
+                <MagneticButton
+                  type="button"
+                  data-cursor="MULTIVERSE"
+                  onClick={onEnterMultiverse}
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-[#FF5733]/50 bg-[#FF5733]/10 text-xs font-mono-tech uppercase tracking-wider text-[#FF5733] hover:bg-[#FF5733] hover:text-white transition-colors cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Multiverse</span>
+                </MagneticButton>
+              )}
             </div>
           </motion.div>
 
