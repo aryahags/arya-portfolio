@@ -121,7 +121,7 @@ export function DigitalTerminal({ onEnterMultiverse }) {
             '  multiverse  — Enter ARYA® Multiverse (5 interactive worlds)',
             '  arcade      — Enter ARYA® Arcade (interactive gaming dimension)',
             '  about       — Developer summary, school & focus areas',
-            '  projects    — List portfolio builds (or "projects mokascore")',
+            '  projects    — List portfolio builds (or "projects emasjid")',
             '  skills      — Inspect technical categories & tools',
             '  experience  — Learning journey, PKL & education timeline',
             '  archive     — Browse "Behind the Build" lab logs',
@@ -208,7 +208,7 @@ export function DigitalTerminal({ onEnterMultiverse }) {
           PROJECTS.map(
             (p) =>
               `[${p.index}] ${p.name} (${p.year}) — ${p.subtitle}\n    Stack: ${p.techStack.join(', ')}`,
-          ).join('\n\n') + '\n\nTip: Run "projects mokascore" or "projects emasjid" for details.',
+          ).join('\n\n') + '\n\nTip: Run "projects emasjid" or "projects portfolio" for details.',
         )
         break
       }

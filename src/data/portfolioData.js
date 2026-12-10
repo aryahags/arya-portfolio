@@ -54,7 +54,7 @@ export const PROFILE = {
     {
       index: '02',
       title: 'Build With Purpose.',
-      note: 'Good engineering solves real problems for real people, from dealership ledgers in MokasCore to community hubs in eMasjid.',
+      note: 'Good engineering solves real problems for real people, from community hubs in eMasjid to interactive web experiences.',
     },
     {
       index: '03',
@@ -95,88 +95,9 @@ export const SYSTEM_MESSAGES = [
 
 export const PROJECTS = [
   {
-    id: 'mokascore',
+    id: 'emasjid',
     index: '01',
     exhibitionCode: '001',
-    name: 'MOKASCORE',
-    subtitle: 'Motorcycle Business Management System',
-    category: 'Full-Stack Business System',
-    year: '2026',
-    role: 'Full-Stack & System Architecture',
-    featured: true,
-    description:
-      'An end-to-end operational platform designed for pre-owned motorcycle dealerships — managing unit inventory, acquisition & reconditioning costs, booking, sales invoicing, and role-based profit analytics.',
-    highlights: [
-      'Vehicle unit lifecycle tracking from supplier purchase, inspection, and workshop service to sale',
-      'Automated capital composition & margin estimation factoring repair and administrative expenses',
-      'Role-based access control (superadmin, admin, owner) with audit logs and public QR unit specs',
-    ],
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Recharts', 'Vite'],
-    liveUrl: '',
-    repoUrl: 'https://github.com/aryahags',
-    repoIsPlaceholder: true,
-    caseStudy: {
-      introduction:
-        'MokasCore is an integrated dealership operations system built to replace fragmented spreadsheets in pre-owned motorcycle showrooms with a single structured workflow.',
-      problemStatement:
-        'Used motorcycle dealerships routinely track purchase prices, workshop repair bills, document administration (STNK/BPKB), customer bookings, and final sales across disconnected notes — making true net profit per unit difficult to verify accurately.',
-      objectives: [
-        'Model the complete vehicle lifecycle from supplier acquisition and incoming quality inspection through service, booking, and handover.',
-        'Compute capital composition and estimated vs. actual profit margins per unit automatically.',
-        'Enforce role-based permissions separating system administration (superadmin/admin) from showroom operations (owner).',
-        'Provide a public QR specification view so buyers can inspect unit details without exposing internal financial margins.',
-      ],
-      processSteps: [
-        {
-          phase: '01 / Domain Mapping',
-          title: 'Dealership Workflow & Role Modeling',
-          detail:
-            'Mapped real showroom operations into dedicated modules: Inventory, Purchase, Inspection, Service & Workshop, Customer Booking, Sales & Cashier, Finance, Reports, and Audit Log.',
-        },
-        {
-          phase: '02 / Data & Auth',
-          title: 'Supabase Schema & Safe Local Fallback',
-          detail:
-            'Structured relational tables in Supabase PostgreSQL with route-level role protection (ProtectedRoute) and an automatic local demo fallback when environment credentials are absent.',
-        },
-        {
-          phase: '03 / Calculation & Export',
-          title: 'Business Logic & Document Generation',
-          detail:
-            'Implemented verifiable business logic tests covering capital calculation, aging stock, and role checks, paired with jsPDF invoice export and QR tag generation.',
-        },
-      ],
-      implementationDetails: [
-        'Protected routing separating owner operational modules from superadmin/admin account management.',
-        'Interactive analytics visualizations powered by Recharts for cashflow and category profit breakdowns.',
-        'Printable PDF reports and invoices built with jsPDF and jspdf-autotable, plus QR codes via qrcode.react.',
-        'Dedicated unit logic test suite (business_logic.test.cjs) validating margin, stock aging, and role guards.',
-      ],
-      outcome:
-        'Delivered a cohesive, testable React + TypeScript + Supabase operational platform covering twelve interconnected showroom modules and a public QR unit inspection experience.',
-      views: [
-        {
-          id: 'primary',
-          label: 'Showroom Dashboard',
-          caption: 'Live unit inventory status, margin overview, and recent vehicle ledger.',
-        },
-        {
-          id: 'secondary',
-          label: 'Profit Analytics',
-          caption: 'Category-level breakdown deducting reconditioning and document fees per unit.',
-        },
-        {
-          id: 'qr',
-          label: 'Public QR Spec',
-          caption: 'Customer-facing unit card hiding internal purchase costs and dealer margins.',
-        },
-      ],
-    },
-  },
-  {
-    id: 'emasjid',
-    index: '02',
-    exhibitionCode: '002',
     name: 'EMASJID',
     subtitle: 'Mosque Management Platform',
     category: 'Community & CMS Platform',
@@ -248,8 +169,8 @@ export const PROJECTS = [
   },
   {
     id: 'personal-portfolio',
-    index: '03',
-    exhibitionCode: '003',
+    index: '02',
+    exhibitionCode: '002',
     name: 'ARYA PORTFOLIO',
     subtitle: 'Personal Digital Experience',
     category: 'Editorial Web Experience',
@@ -419,9 +340,9 @@ export const CONSTELLATION_NODES = [
     iconKey: 'react',
     x: 24,
     y: 28,
-    summary: 'Component-driven UI library used as the primary frontend engine for MokasCore and this portfolio.',
+    summary: 'Component-driven UI library used as the primary frontend engine for this portfolio and interactive web apps.',
     related: ['typescript', 'javascript', 'tailwind', 'vite', 'supabase'],
-    projects: ['mokascore', 'personal-portfolio'],
+    projects: ['personal-portfolio'],
   },
   {
     id: 'tailwind',
@@ -433,7 +354,7 @@ export const CONSTELLATION_NODES = [
     y: 50,
     summary: 'Utility-first CSS architecture enabling strict Swiss spacing tokens, dark mode, and responsive grids.',
     related: ['css', 'react', 'vite', 'figma'],
-    projects: ['mokascore', 'personal-portfolio'],
+    projects: ['personal-portfolio'],
   },
   {
     id: 'html',
@@ -491,9 +412,9 @@ export const CONSTELLATION_NODES = [
     iconKey: 'typescript',
     x: 42,
     y: 48,
-    summary: 'Static typing layer used in MokasCore to keep complex dealership financial models predictable.',
+    summary: 'Static typing layer for keeping application logic and complex data models predictable.',
     related: ['javascript', 'react', 'vite', 'supabase'],
-    projects: ['mokascore'],
+    projects: [],
   },
   {
     id: 'nodejs',
@@ -505,7 +426,7 @@ export const CONSTELLATION_NODES = [
     y: 22,
     summary: 'JavaScript runtime supporting local tooling, business-logic test scripts, and backend APIs.',
     related: ['javascript', 'vite', 'mysql', 'git'],
-    projects: ['mokascore', 'personal-portfolio'],
+    projects: ['personal-portfolio'],
   },
   {
     id: 'php',
@@ -527,9 +448,9 @@ export const CONSTELLATION_NODES = [
     iconKey: 'supabase',
     x: 58,
     y: 48,
-    summary: 'Authentication and hosted PostgreSQL backend powering role-based dealership workflows in MokasCore.',
+    summary: 'Authentication and hosted PostgreSQL backend for structured role-based web workflows.',
     related: ['postgresql', 'react', 'typescript', 'sql'],
-    projects: ['mokascore'],
+    projects: [],
   },
   {
     id: 'mysql',
@@ -541,7 +462,7 @@ export const CONSTELLATION_NODES = [
     y: 66,
     summary: 'Relational database engine used for structured donation ledgers, articles, and application tables.',
     related: ['php', 'sql', 'nodejs'],
-    projects: ['emasjid', 'mokascore'],
+    projects: ['emasjid'],
   },
   {
     id: 'postgresql',
@@ -551,9 +472,9 @@ export const CONSTELLATION_NODES = [
     iconKey: 'postgresql',
     x: 76,
     y: 42,
-    summary: 'Advanced relational database behind Supabase migrations, audit logs, and unit financial records.',
+    summary: 'Advanced relational database behind migrations, audit logs, and structured application records.',
     related: ['supabase', 'sql', 'typescript'],
-    projects: ['mokascore'],
+    projects: [],
   },
   {
     id: 'sql',
@@ -565,7 +486,7 @@ export const CONSTELLATION_NODES = [
     y: 54,
     summary: 'Structured query language for designing schemas, joins, migrations, and reporting queries.',
     related: ['mysql', 'postgresql', 'php', 'supabase'],
-    projects: ['mokascore', 'emasjid'],
+    projects: ['emasjid'],
   },
   {
     id: 'vite',
@@ -577,7 +498,7 @@ export const CONSTELLATION_NODES = [
     y: 72,
     summary: 'Modern frontend build tool delivering instant HMR and optimized vendor-split production bundles.',
     related: ['react', 'tailwind', 'typescript', 'nodejs'],
-    projects: ['mokascore', 'personal-portfolio'],
+    projects: ['personal-portfolio'],
   },
   {
     id: 'git',
@@ -589,7 +510,7 @@ export const CONSTELLATION_NODES = [
     y: 16,
     summary: 'Distributed version control for tracking feature branches, experiments, and clean commit history.',
     related: ['github', 'vscode', 'nodejs'],
-    projects: ['mokascore', 'emasjid', 'personal-portfolio'],
+    projects: ['emasjid', 'personal-portfolio'],
   },
   {
     id: 'github',
@@ -601,7 +522,7 @@ export const CONSTELLATION_NODES = [
     y: 22,
     summary: 'Code hosting and collaboration hub at github.com/aryahags for repositories and project tracking.',
     related: ['git', 'vscode'],
-    projects: ['mokascore', 'emasjid', 'personal-portfolio'],
+    projects: ['emasjid', 'personal-portfolio'],
   },
   {
     id: 'vscode',
@@ -613,7 +534,7 @@ export const CONSTELLATION_NODES = [
     y: 84,
     summary: 'Primary development environment for full-stack TypeScript, React, PHP, and database work.',
     related: ['git', 'github', 'vite'],
-    projects: ['mokascore', 'emasjid', 'personal-portfolio'],
+    projects: ['emasjid', 'personal-portfolio'],
   },
   {
     id: 'figma',
@@ -625,7 +546,7 @@ export const CONSTELLATION_NODES = [
     y: 88,
     summary: 'Interface design and layout exploration tool for wireframing grids, hierarchy, and flows.',
     related: ['tailwind', 'css', 'react'],
-    projects: ['personal-portfolio', 'mokascore'],
+    projects: ['personal-portfolio'],
   },
 ]
 
@@ -675,21 +596,6 @@ export const TIMELINE = [
   },
   {
     index: '02',
-    period: '2026',
-    tag: 'FLAGSHIP APPLICATION',
-    category: 'Engineering',
-    title: 'Developing MokasCore',
-    organization: 'Full-Stack Dealership System',
-    location: 'Independent Build',
-    description:
-      'Designed and built MokasCore — a comprehensive React, TypeScript, and Supabase system covering motorcycle inventory, purchase costs, inspection, workshop service, booking, sales invoicing, and role-based analytics.',
-    highlights: ['12+ Modules', 'Role-Based Auth', 'PDF & QR Export'],
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Recharts', 'Vite'],
-    details:
-      'Structured domain logic with unit tests for margin estimation, capital composition, aging stock, and role access guards alongside an automatic local demo fallback.',
-  },
-  {
-    index: '03',
     period: '2025',
     tag: 'REAL-WORLD APPLICATION',
     category: 'Engineering',
@@ -704,7 +610,7 @@ export const TIMELINE = [
       'Separated public community views from administrative publishing workflows so mosque staff can record donations and publish news, programs, and articles cleanly.',
   },
   {
-    index: '04',
+    index: '03',
     period: '2024 — Present',
     tag: 'CONTINUOUS PRACTICE',
     category: 'Engineering',
@@ -719,7 +625,7 @@ export const TIMELINE = [
       'Focused on bridging design clarity (Swiss grids, responsive typography, interactive motion) with dependable data modeling and clean version control habits.',
   },
   {
-    index: '05',
+    index: '04',
     period: '2024 — 2027',
     tag: 'EDUCATION & FUNDAMENTALS',
     category: 'Education',
@@ -758,27 +664,8 @@ const ATMOSPHERES = {
 }`,
   },
   {
-    id: 'exp-mokascore-margin',
-    index: 'LOG 02',
-    category: 'Development Experiment',
-    badge: 'Real Architecture',
-    date: '2026',
-    title: 'Unit Margin & Reconditioning Ledger Logic in MokasCore',
-    summary:
-      'How MokasCore calculates true dealership net profit by combining purchase price, workshop repairs, and document administration fees.',
-    tags: ['TypeScript', 'Business Logic', 'Testing'],
-    content:
-      'In used motorcycle sales, sticker profit is misleading if repair bills and STNK/BPKB admin costs are tracked separately. MokasCore models every expense as part of unit capital composition and verifies the math with automated Node test assertions.',
-    snippet: `// Capital composition formula
-const totalCapital =
-  unit.purchasePrice +
-  unit.reconditioningCost +
-  unit.adminFee;
-const estimatedMargin = unit.askingPrice - totalCapital;`,
-  },
-  {
     id: 'exp-emasjid-theming',
-    index: 'LOG 03',
+    index: 'LOG 02',
     category: 'Technical Note',
     badge: 'PKL Journal',
     date: '2025',
@@ -796,7 +683,7 @@ website/
   },
   {
     id: 'exp-threejs-sculpture',
-    index: 'LOG 04',
+    index: 'LOG 03',
     category: 'Coding Experiment',
     badge: 'WebGL Lab',
     date: '2026',
@@ -816,7 +703,7 @@ website/
   },
   {
     id: 'exp-webaudio-synth',
-    index: 'LOG 05',
+    index: 'LOG 04',
     category: 'Discovery',
     badge: 'Sample Lab',
     date: '2026',

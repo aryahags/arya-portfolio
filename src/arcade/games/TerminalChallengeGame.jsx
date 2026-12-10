@@ -8,7 +8,7 @@ const CHALLENGES = [
   {
     id: 'auth_gate',
     code: 'NODE 01 // AUTH_GATE',
-    brief: 'A protected dealership route leaks owner revenue to unauthenticated guests.',
+    brief: 'A protected admin route leaks revenue metrics to unauthenticated guests.',
     inspectLog:
       'Route handler reads `session?.role` but defaults `role = "owner"` when session is null.',
     analyzeLog:
@@ -34,15 +34,15 @@ const CHALLENGES = [
   {
     id: 'schema_lock',
     code: 'NODE 03 // SCHEMA_LOCK',
-    brief: 'Searching 40,000 motorcycle records by plate number causes full table scans.',
+    brief: 'Searching 40,000 order records by tracking code causes full table scans.',
     inspectLog:
-      'Query plan: `SEQ SCAN on units WHERE plate_number = $1` — 680ms per lookup.',
+      'Query plan: `SEQ SCAN on orders WHERE tracking_code = $1` — 680ms per lookup.',
     analyzeLog:
-      'Table has primary key on `id`, but `plate_number` has no lookup structure attached.',
-    clue: 'What database structure speeds up equality lookups on `plate_number`? (5 letters)',
+      'Table has primary key on `id`, but `tracking_code` has no lookup structure attached.',
+    clue: 'What database structure speeds up equality lookups on `tracking_code`? (5 letters)',
     answers: ['index', 'btree', 'b-tree'],
     explanation:
-      'Adding a database index on `plate_number` lets PostgreSQL/MySQL locate rows in O(log n) instead of scanning every row.',
+      'Adding a database index on `tracking_code` lets PostgreSQL/MySQL locate rows in O(log n) instead of scanning every row.',
   },
   {
     id: 'signal_loop',

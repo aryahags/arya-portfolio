@@ -31,7 +31,6 @@ function RevealMask({ children, delay = 0 }) {
 
 const CATEGORIES = [
   'All',
-  'Full-Stack Business System',
   'Community & CMS Platform',
   'Editorial Web Experience',
 ]
@@ -71,12 +70,12 @@ export function Projects({ onOpenPreview }) {
               as="h2"
               segments={[
                 { text: 'SELECTED EXPERIMENTS' },
-                { text: '/ 001—003', className: 'text-[#FF5733]' },
+                { text: '/ 001—002', className: 'text-[#FF5733]' },
               ]}
               className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.04em] leading-[0.95] uppercase"
             />
             <p className="text-sm sm:text-base theme-muted max-w-2xl">
-              Three major digital exhibitions — presented with interactive product stages, architectural breakdowns, and full engineering case studies.
+              Two major digital exhibitions — presented with interactive product stages, architectural breakdowns, and full engineering case studies.
             </p>
           </div>
 
@@ -86,12 +85,10 @@ export function Projects({ onOpenPreview }) {
               const active = selectedCategory === category
               const label =
                 category === 'All'
-                  ? 'All (001—003)'
-                  : category === 'Full-Stack Business System'
-                    ? '001 · Full-Stack'
-                    : category === 'Community & CMS Platform'
-                      ? '002 · CMS Portal'
-                      : '003 · Editorial'
+                  ? 'All (001—002)'
+                  : category === 'Community & CMS Platform'
+                    ? '001 · CMS Portal'
+                    : '002 · Editorial'
 
               return (
                 <button
@@ -132,7 +129,7 @@ export function Projects({ onOpenPreview }) {
         {/* Alternating Digital Exhibition Plates */}
         <div className="mt-14 space-y-12 lg:space-y-16">
           {filteredProjects.map((project, idx) => {
-            const isDarkPlate = project.id === 'mokascore' || project.id === 'personal-portfolio'
+            const isDarkPlate = project.id === 'personal-portfolio'
             const isReversed = project.id === 'emasjid'
             const isAccentGlow = project.id === 'personal-portfolio'
 

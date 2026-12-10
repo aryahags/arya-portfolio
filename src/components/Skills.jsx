@@ -384,32 +384,34 @@ export function Skills({ onOpenProject }) {
                   </div>
 
                   {/* Applied in Projects */}
-                  <div className="space-y-2 pt-3 border-t border-white/10">
-                    <div className="text-[10px] font-mono-tech uppercase tracking-widest text-white/50">
-                      Applied in Exhibitions
-                    </div>
-                    <div className="space-y-2">
-                      {connectedProjects.map((proj) => (
-                        <button
-                          key={proj.id}
-                          type="button"
-                          onClick={() => {
-                            soundEngine.open()
-                            onOpenProject?.(proj)
-                          }}
-                          className="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.05] border border-white/10 hover:border-[#FF5733] text-left transition-colors cursor-pointer"
-                        >
-                          <div>
-                            <div className="text-xs font-bold text-[#F3F1EC]">{proj.name}</div>
-                            <div className="text-[10px] font-mono-tech text-white/55">
-                              {proj.subtitle}
+                  {connectedProjects.length > 0 && (
+                    <div className="space-y-2 pt-3 border-t border-white/10">
+                      <div className="text-[10px] font-mono-tech uppercase tracking-widest text-white/50">
+                        Applied in Exhibitions
+                      </div>
+                      <div className="space-y-2">
+                        {connectedProjects.map((proj) => (
+                          <button
+                            key={proj.id}
+                            type="button"
+                            onClick={() => {
+                              soundEngine.open()
+                              onOpenProject?.(proj)
+                            }}
+                            className="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.05] border border-white/10 hover:border-[#FF5733] text-left transition-colors cursor-pointer"
+                          >
+                            <div>
+                              <div className="text-xs font-bold text-[#F3F1EC]">{proj.name}</div>
+                              <div className="text-[10px] font-mono-tech text-white/55">
+                                {proj.subtitle}
+                              </div>
                             </div>
-                          </div>
-                          <ArrowUpRight className="w-4 h-4 text-[#FF5733] shrink-0" />
-                        </button>
-                      ))}
+                            <ArrowUpRight className="w-4 h-4 text-[#FF5733] shrink-0" />
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </motion.div>
               </AnimatePresence>
 

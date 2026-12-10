@@ -56,8 +56,8 @@ const TWIN_FACETS = [
     angle: -Math.PI / 2 + ((Math.PI * 2) / 5) * 3,
     accent: '#FFB057',
     summary:
-      'Real-world applications spanning dealership financial operations, community mosque infrastructure, and experimental web craft.',
-    meta: 'MokasCore (2026) · eMasjid (2025) · ARYA Portfolio (2026)',
+      'Real-world applications spanning community mosque infrastructure and experimental web craft.',
+    meta: 'eMasjid (2025) · ARYA Portfolio (2026)',
     tags: PROJECTS.map((p) => `${p.name} (${p.year})`),
   },
   {

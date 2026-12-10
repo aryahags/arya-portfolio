@@ -29,11 +29,11 @@ export const WORLDS = [
     id: 'creation',
     index: '03',
     name: 'THE CREATION LAB',
-    subtitle: 'Three built exhibitions',
+    subtitle: 'Two built exhibitions',
     icon: 'layers',
     accent: '#FF5733',
     summary:
-      'MokasCore, eMasjid, and this portfolio — inspected layer by layer as real digital machines.',
+      'eMasjid and this portfolio — inspected layer by layer as real digital machines.',
     hint: 'Project portals and X-ray disassembly.',
   },
   {
@@ -78,68 +78,6 @@ export const GENERATIVE_MODES = [
 ]
 
 export const XRAY_DATA = {
-  mokascore: {
-    tagline: 'Dealership operations platform',
-    layers: [
-      {
-        id: 'interface',
-        label: 'Interface Layer',
-        kind: 'UI',
-        note: 'Shipped showroom modules, rendered with React and Tailwind CSS.',
-        items: [
-          'Owner dashboard with unit inventory status and recent ledger',
-          'Inventory, purchase, inspection, workshop service and booking modules',
-          'Sales, cashier, finance and printable invoice surfaces',
-          'Public QR unit specification route that hides internal margins',
-        ],
-      },
-      {
-        id: 'components',
-        label: 'Component Layer',
-        kind: 'React',
-        note: 'Reusable React + TypeScript surfaces and routing guards.',
-        items: [
-          'ProtectedRoute boundary separating owner modules from account administration',
-          'Recharts cashflow and category-profit visualisations',
-          'jsPDF / jspdf-autotable invoice export actions',
-          'qrcode.react unit tags linked to the public specification view',
-        ],
-      },
-      {
-        id: 'logic',
-        label: 'Application Logic',
-        kind: 'TypeScript',
-        note: 'Verified business rules with a dedicated logic test suite.',
-        items: [
-          'Capital composition combining purchase price, reconditioning and admin fees',
-          'Estimated versus actual margin calculation per unit',
-          'Aging stock analysis for slow-moving inventory',
-          'Role guards for superadmin, admin and owner access',
-          'Automatic local demo fallback when Supabase credentials are absent',
-        ],
-      },
-      {
-        id: 'data',
-        label: 'Data Layer',
-        kind: 'Supabase',
-        note: 'Supabase PostgreSQL and authentication behind route-level checks.',
-        items: [
-          'Relational tables for units, purchases, inspections, service and bookings',
-          'Sales invoices, finance records and audit log entries',
-          'Supabase Auth sessions mapped to operational roles',
-          'Public unit view restricted to non-financial specification fields',
-        ],
-      },
-    ],
-    workflow: [
-      'Supplier acquisition',
-      'Incoming inspection',
-      'Workshop service',
-      'Customer booking',
-      'Sale & invoice',
-      'Profit analytics',
-    ],
-  },
   emasjid: {
     tagline: 'Mosque management platform',
     layers: [
@@ -288,7 +226,6 @@ export const FUTURE_SIGNALS = [
 export const VERIFIED_NOW = [
   'SMK Negeri 2 Magelang — PPLG major (2024–2027)',
   'PKL industry placement working on eMasjid themes (2025)',
-  'MokasCore full-stack dealership system (2026)',
   'eMasjid community portal & admin CMS (2025)',
   'This portfolio — React, Tailwind, Three.js, Framer Motion',
 ]

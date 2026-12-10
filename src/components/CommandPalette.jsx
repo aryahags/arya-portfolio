@@ -68,7 +68,7 @@ export function CommandPalette({ open, onClose, onOpenCV, onOpenPreview, onOpenM
       {
         id: 'nav-projects',
         group: 'Navigate',
-        label: 'Chapter 03 — Selected Experiments (001—003)',
+        label: 'Chapter 03 — Selected Experiments (001—002)',
         shortcut: '03',
         icon: Hash,
         run: () => {

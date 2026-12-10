@@ -54,16 +54,16 @@ const STAGES = [
     title: 'Stage 04 // SQL Execution Order',
     prompt: 'Order these SQL clauses in logical query evaluation order (not written syntax order).',
     blocks: [
-      'SELECT unit_name, margin',
+      'SELECT item_name, price',
       'WHERE status = "available"',
-      'FROM motorcycle_units',
-      'ORDER BY margin DESC',
+      'FROM inventory_items',
+      'ORDER BY price DESC',
     ],
     solution: [
-      'FROM motorcycle_units',
+      'FROM inventory_items',
       'WHERE status = "available"',
-      'SELECT unit_name, margin',
-      'ORDER BY margin DESC',
+      'SELECT item_name, price',
+      'ORDER BY price DESC',
     ],
     hint: 'A database must locate the table and filter rows before projecting columns or sorting output.',
     explanation:

@@ -470,14 +470,14 @@ export function CreationWorld({ onOpenCaseStudy, onLog, onNavigate }) {
       <WorldHeader
         number="03"
         title="THE CREATION LAB"
-        subtitle="Three built exhibitions"
+        subtitle="Two built exhibitions"
         accent="#FF5733"
         nextWorld={WORLDS[3]}
         onNavigate={onNavigate}
       />
 
       {/* Architectural Project Portals */}
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-2">
         {PROJECTS.map((project) => {
           const active = project.id === selectedProject.id
           return (
